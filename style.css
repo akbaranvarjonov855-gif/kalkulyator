@@ -1,0 +1,35 @@
+/* O'zgaruvchilar — ranglarni bir joyda boshqarish */
+:root {
+  --bg: #0e0e0e;
+  --accent: #c8ff00;   /* yashil-sariq rang */
+  --text: #f0f0f0;
+  --border: #2e2e2e;
+}
+
+/* Tugmalar grid ko'rinishida */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 ta ustun */
+  gap: 10px;
+}
+
+/* "0" tugmasi 2 ta joy egallaydi */
+.btn.zero { grid-column: span 2; }
+
+/* "=" tugmasi ham 2 ta joy */
+.btn.equals { grid-column: span 2; }
+
+/* Bosilganda kichrayish effekti */
+.btn:active { transform: scale(0.93); }
+
+/* Ripple animatsiya */
+@keyframes ripple-anim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* Xato bo'lganda chayqalish */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-6px); }
+  40%     { transform: translateX(6px); }
+}
